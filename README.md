@@ -48,7 +48,6 @@ L'intensité réelle = intensité de l'effet x `reglages.gain` (plafonnée par `
 ## Tester sans jouer
 
 - `python envoyer_test.py explosion` : envoie un effet seul (`hit-gun 90` pour un impact latéral)
-- `python tester_tous.py` : envoie tous les effets un par un
 
 ## Mises à jour
 
