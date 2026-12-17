@@ -69,4 +69,4 @@ Au lancement, `mise_a_jour.py` compare `VERSION` avec celle du dépôt et **prop
 
 ## Licence
 
-À choisir (par exemple MIT).
+MIT.
