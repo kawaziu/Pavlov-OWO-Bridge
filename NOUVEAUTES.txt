@@ -1,0 +1,3 @@
+Version 1.0.0 - premiere version publique
+- Pont entre Pavlov VR et la veste OWO Skin
+- Reglages modifiables dans effets.json 
