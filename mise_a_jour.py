@@ -21,7 +21,7 @@ import zipfile
 from pathlib import Path
 
 # ===== A MODIFIER : votre depot GitHub, sous la forme  pseudo/nom-du-depot ======
-DEPOT = "VOTRE_PSEUDO/Pavlov-OWO-Bridge"
+DEPOT = "kawaziu/Pavlov-OWO-Bridge"
 BRANCHE = "main"
 # ================================================================================
 
