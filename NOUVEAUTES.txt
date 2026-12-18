@@ -1,0 +1,8 @@
+Version 1.0.0 - premiere version publique
+- Pont entre Pavlov VR et la veste OWO Skin
+- Reglages modifiables dans effets.json 
+
+Version 1.0.1
+- Recul des armes lourdes plus fort
+- Le pont n'ecrit plus de journal par defaut (option --journal)
+- Le gain se regle uniquement dans effets.json

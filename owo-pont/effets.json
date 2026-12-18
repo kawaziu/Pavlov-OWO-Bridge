@@ -1,0 +1,108 @@
+{
+  "_aide": "MODE D'EMPLOI - Chaque effet de Pavlov est une liste d'etapes. Une etape : delai = attente en millisecondes depuis le debut de l'effet ; frequence = vibration en Hz (60 a 100 en general) ; duree = en secondes ; intensite = 0 a 100 (multipliee par reglages.gain, plafonnee par reglages.intensite_max) ; muscles = un nom, une liste de noms, ou un groupe. Muscles : Pectoral_R, Pectoral_L, Abdominal_R, Abdominal_L, Arm_R, Arm_L, Dorsal_R, Dorsal_L, Lumbar_R, Lumbar_L. Mot special DIRECTION : le muscle est choisi selon la direction de l'impact (angle et hauteur envoyes par le jeu). Les groupes se definissent dans la section groupes. Le programme relit ce fichier tout seul quand vous l'enregistrez.",
+  "reglages": {"gain": 0.6, "intensite_max": 80, "angle_positif_vers_droite": true, "delai_min_ms": 30},
+  "groupes": {
+    "TOUS": ["Pectoral_R", "Pectoral_L", "Abdominal_R", "Abdominal_L", "Arm_R", "Arm_L", "Dorsal_R", "Dorsal_L", "Lumbar_R", "Lumbar_L"],
+    "PECTORAUX": ["Pectoral_R", "Pectoral_L"],
+    "COEUR": ["Pectoral_L"],
+    "HAUT_DU_TORSE": ["Pectoral_R", "Pectoral_L", "Dorsal_R", "Dorsal_L"]
+  },
+  "effets": {
+    "recoil-pistol-left": [
+      {"delai": 0, "frequence": 100, "duree": 0.18, "intensite": 30, "muscles": ["Arm_L"]}
+    ],
+    "recoil-pistol-right": [
+      {"delai": 0, "frequence": 100, "duree": 0.18, "intensite": 30, "muscles": ["Arm_R"]}
+    ],
+    "recoil-rifle-left": [
+      {"delai": 0, "frequence": 100, "duree": 0.15, "intensite": 45, "muscles": ["Arm_L", "Pectoral_L"]}
+    ],
+    "recoil-rifle-right": [
+      {"delai": 0, "frequence": 100, "duree": 0.15, "intensite": 45, "muscles": ["Arm_R", "Pectoral_R"]}
+    ],
+    "recoil-smg-left": [
+      {"delai": 0, "frequence": 100, "duree": 0.22, "intensite": 40, "muscles": ["Arm_L", "Pectoral_L"]}
+    ],
+    "recoil-smg-right": [
+      {"delai": 0, "frequence": 100, "duree": 0.22, "intensite": 40, "muscles": ["Arm_R", "Pectoral_R"]}
+    ],
+    "recoil-heavy-left": [
+      {"delai": 0, "frequence": 100, "duree": 0.2, "intensite": 80, "muscles": ["Arm_L", "Pectoral_L"]}
+    ],
+    "recoil-heavy-right": [
+      {"delai": 0, "frequence": 100, "duree": 0.2, "intensite": 80, "muscles": ["Arm_R", "Pectoral_R"]}
+    ],
+    "hit-gun": [
+      {"delai": 0, "frequence": 100, "duree": 0.22, "intensite": 70, "muscles": "DIRECTION"}
+    ],
+    "headshot": [
+      {"delai": 0, "frequence": 100, "duree": 0.22, "intensite": 80, "muscles": "HAUT_DU_TORSE"}
+    ],
+    "explosion": [
+      {"delai": 0, "frequence": 60, "duree": 0.35, "intensite": 80, "muscles": "TOUS"},
+      {"delai": 350, "frequence": 60, "duree": 0.35, "intensite": 55, "muscles": "TOUS"},
+      {"delai": 700, "frequence": 60, "duree": 0.3, "intensite": 30, "muscles": "TOUS"}
+    ],
+    "flashbomb": [
+      {"delai": 0, "frequence": 80, "duree": 0.5, "intensite": 40, "muscles": "TOUS"},
+      {"delai": 500, "frequence": 80, "duree": 0.5, "intensite": 34, "muscles": "TOUS"},
+      {"delai": 1000, "frequence": 80, "duree": 0.5, "intensite": 28, "muscles": "TOUS"},
+      {"delai": 1500, "frequence": 80, "duree": 0.5, "intensite": 22, "muscles": "TOUS"},
+      {"delai": 2000, "frequence": 80, "duree": 0.5, "intensite": 16, "muscles": "TOUS"},
+      {"delai": 2500, "frequence": 80, "duree": 0.5, "intensite": 10, "muscles": "TOUS"}
+    ],
+    "slash-knife-right": [
+      {"delai": 0, "frequence": 100, "duree": 0.3, "intensite": 60, "muscles": ["Pectoral_R", "Abdominal_R"]}
+    ],
+    "slash-knife-left": [
+      {"delai": 0, "frequence": 100, "duree": 0.3, "intensite": 60, "muscles": ["Pectoral_L", "Abdominal_L"]}
+    ],
+    "grab-right": [
+      {"delai": 0, "frequence": 100, "duree": 0.26, "intensite": 20, "muscles": "Arm_R"}
+    ],
+    "grab-left": [
+      {"delai": 0, "frequence": 100, "duree": 0.26, "intensite": 20, "muscles": "Arm_L"}
+    ],
+    "jump": [
+      {"delai": 0, "frequence": 100, "duree": 0.16, "intensite": 25, "muscles": ["Lumbar_R", "Lumbar_L"]}
+    ],
+    "landing": [
+      {"delai": 0, "frequence": 80, "duree": 0.12, "intensite": 60, "muscles": ["Lumbar_R", "Lumbar_L", "Dorsal_R", "Dorsal_L"]}
+    ],
+    "heartbeat-normal": [
+      {"delai": 0, "frequence": 100, "duree": 0.1, "intensite": 25, "muscles": "COEUR"},
+      {"delai": 200, "frequence": 100, "duree": 0.08, "intensite": 17.5, "muscles": "COEUR"},
+      {"delai": 660, "frequence": 100, "duree": 0.1, "intensite": 25, "muscles": "COEUR"},
+      {"delai": 860, "frequence": 100, "duree": 0.08, "intensite": 17.5, "muscles": "COEUR"}
+    ],
+    "heartbeat-fast": [
+      {"delai": 0, "frequence": 100, "duree": 0.1, "intensite": 40, "muscles": "COEUR"},
+      {"delai": 200, "frequence": 100, "duree": 0.08, "intensite": 28.0, "muscles": "COEUR"},
+      {"delai": 540, "frequence": 100, "duree": 0.1, "intensite": 40, "muscles": "COEUR"},
+      {"delai": 740, "frequence": 100, "duree": 0.08, "intensite": 28.0, "muscles": "COEUR"},
+      {"delai": 1080, "frequence": 100, "duree": 0.1, "intensite": 40, "muscles": "COEUR"},
+      {"delai": 1280, "frequence": 100, "duree": 0.08, "intensite": 28.0, "muscles": "COEUR"}
+    ],
+    "dead": [
+      {"delai": 0, "frequence": 60, "duree": 0.3, "intensite": 80, "muscles": "TOUS"},
+      {"delai": 300, "frequence": 60, "duree": 0.28, "intensite": 40, "muscles": "TOUS"}
+    ],
+    "lose": [
+      {"delai": 0, "frequence": 60, "duree": 0.3, "intensite": 45, "muscles": "TOUS"},
+      {"delai": 300, "frequence": 60, "duree": 0.28, "intensite": 25, "muscles": "TOUS"}
+    ],
+    "respawn": [
+      {"delai": 0, "frequence": 100, "duree": 0.2, "intensite": 20, "muscles": "TOUS"},
+      {"delai": 220, "frequence": 100, "duree": 0.2, "intensite": 30, "muscles": "TOUS"},
+      {"delai": 440, "frequence": 100, "duree": 0.2, "intensite": 40, "muscles": "TOUS"}
+    ],
+    "game_start": [
+      {"delai": 0, "frequence": 100, "duree": 0.5, "intensite": 20, "muscles": "PECTORAUX"}
+    ],
+    "win": [
+      {"delai": 0, "frequence": 100, "duree": 0.2, "intensite": 30, "muscles": "PECTORAUX"},
+      {"delai": 300, "frequence": 100, "duree": 0.2, "intensite": 30, "muscles": "PECTORAUX"},
+      {"delai": 600, "frequence": 100, "duree": 0.4, "intensite": 40, "muscles": "PECTORAUX"}
+    ]
+  }
+}
