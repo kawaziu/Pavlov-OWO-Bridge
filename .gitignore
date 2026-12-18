@@ -1,0 +1,15 @@
+# Fichiers propres a chaque PC : ne jamais publier
+cert.pem
+key.pem
+journal.jsonl
+evenements.txt
+catalogue.txt
+eventlist.txt
+sdkplay.txt
+sauvegarde_maj/
+effets.nouveau.json
+__pycache__/
+
+# Fichiers generes par .NET
+bin/
+obj/
