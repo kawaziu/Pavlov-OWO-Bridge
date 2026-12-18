@@ -1,2 +1,0 @@
-# Les fichiers .bat DOIVENT garder des fins de ligne Windows, sinon ils plantent
-*.bat text eol=crlf
