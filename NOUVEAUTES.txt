@@ -6,3 +6,6 @@ Version 1.0.1
 - Recul des armes lourdes plus fort
 - Le pont n'ecrit plus de journal par defaut (option --journal)
 - Le gain se regle uniquement dans effets.json
+
+Version 1.0.2
+- Scripts et messages traduits en anglais et en francais / Scripts and messages translated into English and French

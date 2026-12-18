@@ -1,8 +1,9 @@
 ﻿// **********************************************************
 // *  PAVLOV OWO BRIDGE                                     *
+// *  Community bridge: Pavlov VR and OWO Skin vest         *
 // *  Pont communautaire Pavlov VR et veste OWO Skin        *
 // *                                                        *
-// *  Developpe par kawaziu                                 *
+// *  Developed by / Developpe par kawaziu                  *
 // *  github.com/kawaziu/Pavlov-OWO-Bridge                  *
 // **********************************************************
 
@@ -11,10 +12,13 @@ using System.Net.Sockets;
 using System.Text.Json;
 using OWOGame;
 
-// Les reglages (effets, intensites, muscles...) sont dans le fichier effets.json,
-// a modifier avec le Bloc-notes. Ce programme le relit tout seul a chaque modification.
+// [EN] The settings (effects, intensities, muscles...) are in the effets.json file,
+//      to be edited with Notepad. This program reloads it by itself after each change.
+// [FR] Les reglages (effets, intensites, muscles...) sont dans le fichier effets.json,
+//      a modifier avec le Bloc-notes. Ce programme le relit tout seul a chaque modification.
 
-const int PORT = 9876;  // meme valeur que --owo-port du pont
+// [EN] Same value as --owo-port of the bridge. [FR] Meme valeur que --owo-port du pont.
+const int PORT = 9876;
 
 var optionsJson = new JsonSerializerOptions
 {
@@ -22,14 +26,15 @@ var optionsJson = new JsonSerializerOptions
     AllowTrailingCommas = true
 };
 
-// Le gain peut aussi etre donne au lancement (il prend alors le dessus) :  dotnet run -- 0.4
+// [EN] The gain can also be given at launch (it then takes priority):  dotnet run -- 0.4
+// [FR] Le gain peut aussi etre donne au lancement (il prend alors le dessus) :  dotnet run -- 0.4
 float? gainLigneCommande = null;
 if (args.Length > 0 && float.TryParse(args[0],
         System.Globalization.NumberStyles.Float,
         System.Globalization.CultureInfo.InvariantCulture, out var g))
     gainLigneCommande = g;
 
-// --- Recherche du fichier effets.json ---
+// --- [EN] Looking for effets.json / [FR] Recherche du fichier effets.json ---
 string? cheminConfig = new[]
 {
     Path.Combine(Directory.GetCurrentDirectory(), "effets.json"),
@@ -37,10 +42,12 @@ string? cheminConfig = new[]
 }.FirstOrDefault(File.Exists);
 if (cheminConfig == null)
 {
+    Console.WriteLine("ERROR: effets.json not found. Put it in this program's folder.");
     Console.WriteLine("ERREUR : effets.json est introuvable. Mettez-le dans le dossier de ce programme.");
     return;
 }
 
+// [EN] Names usable in effets.json / [FR] Noms utilisables dans effets.json
 var MUSCLES = new Dictionary<string, Muscle>
 {
     ["Pectoral_R"] = Muscle.Pectoral_R, ["Pectoral_L"] = Muscle.Pectoral_L,
@@ -56,7 +63,8 @@ var dernier = new Dictionary<string, long>();
 
 float Gain() => gainLigneCommande ?? config.reglages.gain;
 
-// (Re)charge effets.json s'il a change. En cas d'erreur, on garde les anciens reglages.
+// [EN] (Re)loads effets.json if it changed. On error, the previous settings are kept.
+// [FR] (Re)charge effets.json s'il a change. En cas d'erreur, on garde les anciens reglages.
 void ChargerConfig()
 {
     DateTime modif = File.GetLastWriteTimeUtc(cheminConfig);
@@ -66,42 +74,46 @@ void ChargerConfig()
     {
         var texte = File.ReadAllText(cheminConfig);
         config = JsonSerializer.Deserialize<Config>(texte, optionsJson) ?? new Config();
-        Console.WriteLine($"Reglages charges : {config.effets.Count} effets, gain {Gain()}, plafond {config.reglages.intensite_max}.");
+        Console.WriteLine($"Settings loaded / Reglages charges: {config.effets.Count} effects/effets, gain {Gain()}, cap/plafond {config.reglages.intensite_max}.");
     }
     catch (Exception e)
     {
-        Console.WriteLine("effets.json illisible, anciens reglages conserves : " + e.Message);
+        Console.WriteLine("effets.json unreadable, previous settings kept / illisible, anciens reglages conserves: " + e.Message);
     }
 }
 
-// Joue une sensation : frequence (Hz), duree (s), intensite (0-100), muscles vises.
+// [EN] Plays one sensation: frequency (Hz), duration (s), intensity (0-100), target muscles.
+// [FR] Joue une sensation : frequence (Hz), duree (s), intensite (0-100), muscles vises.
 void Jouer(int freq, double duree, double intensite, Muscle[] muscles)
 {
     int i = (int)Math.Clamp(intensite * Gain(), 0, config.reglages.intensite_max);
     if (i <= 0 || duree <= 0 || muscles.Length == 0) return;
     var s = SensationsFactory.Create(freq, (float)duree, i, 0, 0, 0);
     if (config.reglages.afficher_details)
-        Console.WriteLine($"   -> {freq} Hz, {duree:0.00} s, intensite reelle {i} %, {muscles.Length} muscle(s)");
+        Console.WriteLine($"   -> {freq} Hz, {duree:0.00} s, real intensity/intensite reelle {i} %, {muscles.Length} muscle(s)");
     OWO.Send(s.WithMuscles(muscles));
 }
 
-// Impact venant d'une direction : angle autour du corps, hauteur (positive = haut).
+// [EN] Impact coming from a direction: angle around the body, height (positive = up).
+// [FR] Impact venant d'une direction : angle autour du corps, hauteur (positive = haut).
 string[] ImpactDirectionnel(double angle, double hauteur)
 {
     double rad = angle * Math.PI / 180.0;
-    bool devant = Math.Cos(rad) >= 0;
-    double cote = Math.Sin(rad);
+    bool devant = Math.Cos(rad) >= 0;   // [EN] front / [FR] devant
+    double cote = Math.Sin(rad);        // [EN] side / [FR] cote
     if (!config.reglages.angle_positif_vers_droite) cote = -cote;
-    bool haut = hauteur >= 0;
+    bool haut = hauteur >= 0;           // [EN] upper / [FR] haut
 
     string droit = devant ? (haut ? "Pectoral_R" : "Abdominal_R") : (haut ? "Dorsal_R" : "Lumbar_R");
     string gauche = devant ? (haut ? "Pectoral_L" : "Abdominal_L") : (haut ? "Dorsal_L" : "Lumbar_L");
 
-    if (Math.Abs(cote) < 0.3) return new[] { droit, gauche };  // plein centre : les deux cotes
+    // [EN] dead center: both sides / [FR] plein centre : les deux cotes
+    if (Math.Abs(cote) < 0.3) return new[] { droit, gauche };
     return cote > 0 ? new[] { droit } : new[] { gauche };
 }
 
-// Transforme le champ "muscles" d'une etape (nom, liste, groupe, DIRECTION) en muscles.
+// [EN] Turns the "muscles" field of a step (name, list, group, DIRECTION) into muscles.
+// [FR] Transforme le champ "muscles" d'une etape (nom, liste, groupe, DIRECTION) en muscles.
 Muscle[] Resoudre(JsonElement champ, double angle, double hauteur)
 {
     var demandes = new List<string>();
@@ -121,12 +133,13 @@ Muscle[] Resoudre(JsonElement champ, double angle, double hauteur)
     foreach (var nom in noms)
     {
         if (MUSCLES.TryGetValue(nom, out var muscle)) resultat.Add(muscle);
-        else Console.WriteLine($"  muscle inconnu dans effets.json : {nom}");
+        else Console.WriteLine($"  unknown muscle in effets.json / muscle inconnu dans effets.json: {nom}");
     }
     return resultat.ToArray();
 }
 
-// k = multiplicateur d'intensite envoye par le jeu, d = multiplicateur de duree.
+// [EN] k = intensity multiplier sent by the game, d = duration multiplier.
+// [FR] k = multiplicateur d'intensite envoye par le jeu, d = multiplicateur de duree.
 bool Traiter(string nom, double k, double d, double angle, double hauteur)
 {
     if (!config.effets.TryGetValue(nom, out var etapes) || etapes.Count == 0) return false;
@@ -152,23 +165,25 @@ bool Traiter(string nom, double k, double d, double angle, double hauteur)
     return true;
 }
 
-Console.WriteLine("Fichier de reglages : " + cheminConfig);
+Console.WriteLine("Settings file / Fichier de reglages: " + cheminConfig);
 ChargerConfig();
 
-Console.WriteLine("Connexion a l'application OWO...");
+Console.WriteLine("Connecting to the OWO app / Connexion a l'application OWO...");
 await OWO.AutoConnect();
 Thread.Sleep(3000);
-Console.WriteLine("Etat de la connexion : " + OWO.ConnectionState);
+Console.WriteLine("Connection state / Etat de la connexion: " + OWO.ConnectionState);
 
 using var udp = new UdpClient(new IPEndPoint(IPAddress.Loopback, PORT));
-Console.WriteLine($"Pret. Ecoute sur 127.0.0.1:{PORT}.");
+Console.WriteLine($"Ready / Pret. Listening / Ecoute sur 127.0.0.1:{PORT}.");
 
 while (true)
 {
     var recu = await udp.ReceiveAsync();
     try
     {
-        ChargerConfig();  // prend en compte une modification de effets.json sans relancer
+        // [EN] picks up a change of effets.json without restarting
+        // [FR] prend en compte une modification de effets.json sans relancer
+        ChargerConfig();
 
         using var doc = JsonDocument.Parse(recu.Buffer);
         var r = doc.RootElement;
@@ -176,21 +191,23 @@ while (true)
         double Lire(string cle, double defaut) =>
             r.TryGetProperty(cle, out var v) && v.ValueKind == JsonValueKind.Number ? v.GetDouble() : defaut;
 
+        // [EN] anti-spam: ignores an identical event that comes back too fast
+        // [FR] anti-spam : ignore un meme evenement qui revient trop vite
         long maintenant = Environment.TickCount64;
         if (dernier.TryGetValue(nom, out var avant) && maintenant - avant < config.reglages.delai_min_ms) continue;
         dernier[nom] = maintenant;
 
         bool joue = Traiter(nom, Lire("intensity", 1.0), Lire("duration", 1.0),
                             Lire("offsetAngleX", 0.0), Lire("offsetY", 0.0));
-        Console.WriteLine($"{nom,-22} {(joue ? "joue" : "(aucun effet prevu)")}");
+        Console.WriteLine($"{nom,-22} {(joue ? "played / joue" : "(no effect defined / aucun effet prevu)")}");
     }
     catch (Exception e)
     {
-        Console.WriteLine("Message illisible : " + e.Message);
+        Console.WriteLine("Unreadable message / Message illisible: " + e.Message);
     }
 }
 
-// ---------- Structure du fichier effets.json ----------
+// ---------- [EN] Structure of the effets.json file / [FR] Structure du fichier effets.json ----------
 class Reglages
 {
     public float gain { get; set; } = 0.6f;
